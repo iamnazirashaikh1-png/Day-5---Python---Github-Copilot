@@ -37,8 +37,14 @@ def validate_email(email: str) -> bool:
     return bool(pattern.fullmatch(email))
 
 if __name__ == "__main__":
-    email = input("Enter an email address: ")
-    if validate_email(email):
-        print("Valid email address.")
+    emails_input = input("Enter one or more email addresses separated by commas: ")
+    emails = [email.strip() for email in emails_input.split(",") if email.strip()]
+
+    if not emails:
+        print("No email addresses provided.")
     else:
-        print("Invalid email address.")
+        for email in emails:
+            if validate_email(email):
+                print(f"{email}: Valid email address.")
+            else:
+                print(f"{email}: Invalid email address.")
